@@ -8,7 +8,8 @@ import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { About } from "./components/About";
 import { Services } from "./components/Services";
-import { Masterclass } from "./components/Masterclass";
+import { VideoProduction } from "./components/VideoProduction";
+import { CaseStudies } from "./components/CaseStudies";
 import { Speaking } from "./components/Speaking";
 import { Testimonials } from "./components/Testimonials";
 import { CtaStrip } from "./components/CtaStrip";
@@ -17,11 +18,10 @@ import { InboxManager } from "./components/InboxManager";
 import { EditorToolbar } from "./components/EditorToolbar";
 import { defaultPortfolioData } from "./data/defaultPortfolio";
 import { PortfolioData, ReceivedInquiry } from "./types";
-import { Sparkles, ArrowUp, AlertCircle } from "lucide-react";
+import { Sparkles, ArrowUp } from "lucide-react";
 
 export default function App() {
   const [portfolio, setPortfolio] = useState<PortfolioData>(defaultPortfolioData);
-  const [uploadedPhoto, setUploadedPhoto] = useState<string | null>("/assets/images/elizabeth_balanced_1779821832828.png");
   const [inquiries, setInquiries] = useState<ReceivedInquiry[]>([]);
   const [isEditing, setIsEditing] = useState(false);
   const [isInboxOpen, setIsInboxOpen] = useState(false);
@@ -134,17 +134,78 @@ export default function App() {
           migrated = true;
         }
 
-        // Auto-migrate CTA links to the masterclass registration page
-        if (!parsed.heroCtaLink || parsed.heroCtaLink.includes("carameldigitals.com/wave")) {
-          parsed.heroCtaLink = "https://aiwavemasterclass.carameldigitals.com/";
+        // Auto-migrate stale AI WAVE Masterclass content to AI Video Production Creatives
+        const parsedAny = parsed as unknown as Record<string, any>;
+        const hasOldWaveContent =
+          !parsed.productionPillars ||
+          !Array.isArray(parsed.productionPillars) ||
+          Boolean(parsedAny.masterclassBadges) ||
+          Boolean(parsedAny.masterclassHeading) ||
+          (typeof parsed.headerCtaLink === "string" && parsed.headerCtaLink.includes("aiwavemasterclass")) ||
+          (typeof parsed.heroCtaLink === "string" && parsed.heroCtaLink.includes("aiwavemasterclass")) ||
+          (typeof parsed.heroCtaText === "string" && parsed.heroCtaText.toLowerCase().includes("w.a.v.e")) ||
+          (typeof parsed.headerCtaText === "string" && parsed.headerCtaText.toLowerCase().includes("wave")) ||
+          (typeof parsed.contactSubheading === "string" && parsed.contactSubheading.toLowerCase().includes("wave masterclass"));
+
+        if (hasOldWaveContent) {
+          parsed.headerCtaText = defaultPortfolioData.headerCtaText;
+          parsed.headerCtaLink = defaultPortfolioData.headerCtaLink;
+          parsed.heroEyebrow = defaultPortfolioData.heroEyebrow;
+          parsed.heroTitle = defaultPortfolioData.heroTitle;
+          parsed.heroDesc = defaultPortfolioData.heroDesc;
+          parsed.heroStats = defaultPortfolioData.heroStats;
+          parsed.heroCtaText = defaultPortfolioData.heroCtaText;
+          parsed.heroCtaLink = defaultPortfolioData.heroCtaLink;
+          parsed.heroSecondaryText = defaultPortfolioData.heroSecondaryText;
+          parsed.aboutParagraphs = defaultPortfolioData.aboutParagraphs;
+          parsed.aboutValues = defaultPortfolioData.aboutValues;
+          parsed.servicesSubHeading = defaultPortfolioData.servicesSubHeading;
+          parsed.servicesList = defaultPortfolioData.servicesList;
+          parsed.productionHeading = defaultPortfolioData.productionHeading;
+          parsed.productionEmphasis = defaultPortfolioData.productionEmphasis;
+          parsed.productionSubheading = defaultPortfolioData.productionSubheading;
+          parsed.productionPillars = defaultPortfolioData.productionPillars;
+          parsed.productionCtaLabel = defaultPortfolioData.productionCtaLabel;
+          parsed.productionCtaTitle = defaultPortfolioData.productionCtaTitle;
+          parsed.productionCtaSub = defaultPortfolioData.productionCtaSub;
+          parsed.productionCtaLink = defaultPortfolioData.productionCtaLink;
+          parsed.productionCtaBtnText = defaultPortfolioData.productionCtaBtnText;
+          parsed.productionCtaNote = defaultPortfolioData.productionCtaNote;
+          parsed.speakingSubheading = defaultPortfolioData.speakingSubheading;
+          parsed.contactSubheading = defaultPortfolioData.contactSubheading;
+          delete parsedAny.masterclassHeading;
+          delete parsedAny.masterclassEmphasis;
+          delete parsedAny.masterclassSubheading;
+          delete parsedAny.masterclassBadges;
+          delete parsedAny.masterclassCtaLabel;
+          delete parsedAny.masterclassCtaTitle;
+          delete parsedAny.masterclassCtaSub;
+          delete parsedAny.masterclassCtaLink;
+          delete parsedAny.masterclassCtaBtnText;
+          delete parsedAny.masterclassCheckoutAlert;
           migrated = true;
         }
-        if (!parsed.headerCtaLink || parsed.headerCtaLink.includes("carameldigitals.com/wave")) {
-          parsed.headerCtaLink = "https://aiwavemasterclass.carameldigitals.com/";
+
+        // Auto-migrate missing video case studies showcase
+        if (
+          !parsed.caseStudiesList ||
+          !Array.isArray(parsed.caseStudiesList) ||
+          parsed.caseStudiesList.length === 0
+        ) {
+          parsed.caseStudiesHeading = defaultPortfolioData.caseStudiesHeading;
+          parsed.caseStudiesEmphasis = defaultPortfolioData.caseStudiesEmphasis;
+          parsed.caseStudiesSubheading = defaultPortfolioData.caseStudiesSubheading;
+          parsed.caseStudiesList = defaultPortfolioData.caseStudiesList;
           migrated = true;
         }
-        if (!parsed.masterclassCtaLink || parsed.masterclassCtaLink.includes("carameldigitals.com/wave")) {
-          parsed.masterclassCtaLink = "https://aiwavemasterclass.carameldigitals.com/";
+        if (parsed.heroSecondaryText === "My Story") {
+          parsed.heroSecondaryText = defaultPortfolioData.heroSecondaryText;
+          migrated = true;
+        }
+
+        // Fix typo in testimonials emphasis if stored
+        if (parsed.testimonialEmphasis === "From Our Alnumi & Clients") {
+          parsed.testimonialEmphasis = defaultPortfolioData.testimonialEmphasis;
           migrated = true;
         }
 
@@ -184,17 +245,8 @@ export default function App() {
         setInquiries(JSON.parse(storedInquiries));
       }
 
-      const storedPhoto = localStorage.getItem("elizabeth_portfolio_photo");
-      if (storedPhoto) {
-        if (storedPhoto === "/src/assets/images/elizabeth_headshot_1779809556104.png" ||
-            storedPhoto === "/assets/images/elizabeth_headshot_1779809556104.png" ||
-            storedPhoto === "/src/assets/images/elizabeth_balanced_1779821832828.png") {
-          setUploadedPhoto("/assets/images/elizabeth_balanced_1779821832828.png");
-          localStorage.setItem("elizabeth_portfolio_photo", "/assets/images/elizabeth_balanced_1779821832828.png");
-        } else {
-          setUploadedPhoto(storedPhoto);
-        }
-      }
+      // Always clear any legacy photo override so the locked portrait stays unchanged
+      localStorage.removeItem("elizabeth_portfolio_photo");
     } catch (e) {
       console.error("Failed to load data from LocalStorage", e);
     }
@@ -213,15 +265,6 @@ export default function App() {
   const handlePortfolioChange = (newData: PortfolioData) => {
     setPortfolio(newData);
     localStorage.setItem("elizabeth_portfolio_data", JSON.stringify(newData));
-  };
-
-  const handlePhotoUpload = (base64: string | null) => {
-    setUploadedPhoto(base64);
-    if (base64) {
-      localStorage.setItem("elizabeth_portfolio_photo", base64);
-    } else {
-      localStorage.removeItem("elizabeth_portfolio_photo");
-    }
   };
 
   const handleNewInquiry = (msg: Omit<ReceivedInquiry, "id" | "timestamp">) => {
@@ -263,7 +306,6 @@ export default function App() {
     localStorage.removeItem("elizabeth_portfolio_data");
     localStorage.removeItem("elizabeth_portfolio_photo");
     setPortfolio(defaultPortfolioData);
-    setUploadedPhoto(null);
     setIsEditing(false);
   };
 
@@ -302,8 +344,6 @@ export default function App() {
         data={portfolio}
         onChange={handlePortfolioChange}
         isEditing={isEditing}
-        uploadedPhoto={uploadedPhoto}
-        onPhotoUpload={handlePhotoUpload}
       />
 
       {/* 4. About Biography Section */}
@@ -320,14 +360,21 @@ export default function App() {
         isEditing={isEditing}
       />
 
-      {/* 6. Signature WAVE Masterclass Section */}
-      <Masterclass
+      {/* 6. AI Video Production Creatives Section */}
+      <VideoProduction
         data={portfolio}
         onChange={handlePortfolioChange}
         isEditing={isEditing}
       />
 
-      {/* 7. Keynote Speaking Gigs Section */}
+      {/* 7. Video Case Studies Interactive Preview Section */}
+      <CaseStudies
+        data={portfolio}
+        onChange={handlePortfolioChange}
+        isEditing={isEditing}
+      />
+
+      {/* 8. Keynote Speaking Gigs Section */}
       <Speaking
         data={portfolio}
         onChange={handlePortfolioChange}
@@ -378,8 +425,13 @@ export default function App() {
             </a>
           </li>
           <li>
-            <a href="#masterclass" className="hover:text-gold transition-colors">
-              WAVE Masterclass
+            <a href="#video-creatives" className="hover:text-gold transition-colors">
+              Production
+            </a>
+          </li>
+          <li>
+            <a href="#case-studies" className="hover:text-gold transition-colors">
+              Case Studies
             </a>
           </li>
           <li>

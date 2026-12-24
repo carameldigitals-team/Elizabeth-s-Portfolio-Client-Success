@@ -109,7 +109,7 @@ export function Services({ data, onChange, isEditing }: ServicesProps) {
                     value={service.tag}
                     onChange={(val) => handleServiceChange(service.id, "tag", val)}
                     isEditing={isEditing}
-                    className="border border-gold/30 text-gold font-sans text-[9px] font-semibold uppercase tracking-wider px-3 py-1 rounded-sm"
+                    className="text-gold/85 font-sans text-[11px] font-medium tracking-wider"
                   />
 
                   {isEditing && (

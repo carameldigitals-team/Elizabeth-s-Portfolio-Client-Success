@@ -102,8 +102,8 @@ export function Speaking({ data, onChange, isEditing }: SpeakingProps) {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-[9px] font-semibold uppercase tracking-wider bg-navy-light text-text-muted px-2.5 py-1 border border-gold/15 flex items-center gap-1">
-                    <Mic size={10} className="text-gold/60" />
+                  <span className="text-[11px] font-medium tracking-wider text-text-muted flex items-center gap-1.5">
+                    <Mic size={11} className="text-gold/70" />
                     <EditableText
                       value={gig.type}
                       onChange={(val) => handleGigChange(gig.id, "type", val)}

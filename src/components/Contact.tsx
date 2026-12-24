@@ -293,7 +293,7 @@ export function Contact({ data, onChange, isEditing, onNewInquiry }: ContactProp
                 </label>
                 <input
                   type="text"
-                  placeholder="Speaking inquiry / Masterclass / Partnership"
+                  placeholder="AI Video Project / Speaking inquiry / Partnership"
                   className="bg-white/[0.04] border border-gold/15 focus:border-gold hover:border-gold/30 text-white p-3.5 text-xs md:text-sm font-light rounded-sm outline-none transition-colors"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}

@@ -36,7 +36,7 @@ export function Testimonials({ data, onChange, isEditing }: TestimonialsProps) {
     const id = `tst-${Date.now()}`;
     const newTestimonial: TestimonialItem = {
       id,
-      text: "The exact feedback or review goes here. Describe how Elizabeth Emmanuel's automation hacks, masterclass levels, or consultancy moves impacted your workflows.",
+      text: "Share how Elizabeth Emmanuel's AI video production creatives, strategy, or guidance impacted your brand visibility and client inquiries.",
       author: "Jane D.",
       role: "Public Speaker & Strategist",
       avatarInitials: "JD",
@@ -178,9 +178,8 @@ export function Testimonials({ data, onChange, isEditing }: TestimonialsProps) {
         
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-gold/10 text-gold text-[10px] font-bold uppercase tracking-widest mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
-              Live Social Proof Vault
+            <span className="inline-block text-gold text-[11px] font-semibold tracking-wider mb-3">
+              Social Proof Vault
             </span>
             <h3 className="font-serif text-2xl md:text-3xl font-light text-white mb-3">
               Students Work, Client Testimonies &amp; General Mentions

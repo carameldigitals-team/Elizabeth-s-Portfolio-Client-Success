@@ -6,7 +6,7 @@
 import React, { useState } from "react";
 import { EditableText } from "./EditableText";
 import { PortfolioData } from "../types";
-import { Menu, X, Globe, Sparkles, BookOpen } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 interface HeaderProps {
   data: PortfolioData;
@@ -24,82 +24,68 @@ export function Header({ data, onChange, isEditing }: HeaderProps) {
     });
   };
 
-  return (
-    <nav className="fixed top-0 left-0 w-full z-100 bg-navy/92 backdrop-blur-md border-b border-gold/15 px-6 md:px-12 lg:px-16 py-4 flex items-center justify-between animate-fadeDown">
-      {/* Logo / Name */}
-      <div className="flex items-center gap-3">
-        <div className="h-9 w-9 bg-gradient-to-tr from-gold to-gold-light rounded flex items-center justify-center font-bold text-navy-dark text-sm shadow-[0_0_12px_rgba(201,168,76,0.3)]">
-          EE
-        </div>
-        <div>
-          <EditableText
-            value={data.ownerName}
-            onChange={(val) => updateField("ownerName", val)}
-            isEditing={isEditing}
-            className="font-serif text-lg md:text-xl font-semibold text-gold tracking-wide"
-          />
-          {isEditing && (
-            <span className="block text-[10px] text-gold/60 font-mono">
-              [Editable Brand Name]
-            </span>
-          )}
-        </div>
-      </div>
+  const isExternal = /^https?:\/\//i.test(data.headerCtaLink);
 
-      {/* Desktop Menu links */}
-      <ul className="hidden md:flex items-center gap-8">
+  return (
+    <nav className="fixed top-0 left-0 w-full z-100 bg-navy/92 backdrop-blur-md border-b border-gold/15 px-6 md:px-12 lg:px-16 py-4 flex items-center justify-between gap-8 animate-fadeDown">
+      <a href="#" className="whitespace-nowrap shrink-0 flex items-center gap-3">
+        <EditableText
+          value={data.ownerName}
+          onChange={(val) => updateField("ownerName", val)}
+          isEditing={isEditing}
+          className="font-serif text-lg md:text-xl font-semibold text-gold tracking-wide whitespace-nowrap"
+        />
+        {isEditing && (
+          <span className="block text-[10px] text-gold/60 font-mono">
+            [Editable Brand Name]
+          </span>
+        )}
+      </a>
+
+      <ul className="hidden md:flex items-center gap-7">
         <li>
           <a
             href="#about"
-            className="text-white/70 hover:text-gold text-xs font-semibold tracking-wider uppercase transition-colors"
+            className="text-white/75 hover:text-gold text-xs font-medium tracking-wider transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4 decoration-gold/60"
           >
             About
           </a>
         </li>
         <li>
           <a
-            href="#services"
-            className="text-white/70 hover:text-gold text-xs font-semibold tracking-wider uppercase transition-colors"
+            href="#video-creatives"
+            className="text-white/75 hover:text-gold text-xs font-medium tracking-wider transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4 decoration-gold/60"
           >
-            Services
+            Production
           </a>
         </li>
         <li>
           <a
-            href="#masterclass"
-            className="text-white/70 hover:text-gold text-xs font-semibold tracking-wider uppercase transition-colors"
+            href="#case-studies"
+            className="text-white/75 hover:text-gold text-xs font-medium tracking-wider transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4 decoration-gold/60"
           >
-            Masterclass
+            Case Studies
           </a>
         </li>
         <li>
           <a
             href="#speaking"
-            className="text-white/70 hover:text-gold text-xs font-semibold tracking-wider uppercase transition-colors"
+            className="text-white/75 hover:text-gold text-xs font-medium tracking-wider transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4 decoration-gold/60"
           >
             Speaking
           </a>
         </li>
         <li>
           <a
-            href="#testimonials"
-            className="text-white/70 hover:text-gold text-xs font-semibold tracking-wider uppercase transition-colors"
-          >
-            Testimonials
-          </a>
-        </li>
-        <li>
-          <a
             href="#contact"
-            className="text-white/70 hover:text-gold text-xs font-semibold tracking-wider uppercase transition-colors"
+            className="text-white/75 hover:text-gold text-xs font-medium tracking-wider transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4 decoration-gold/60"
           >
             Contact
           </a>
         </li>
       </ul>
 
-      {/* Header CTA Button */}
-      <div className="hidden md:flex items-center gap-4">
+      <div className="hidden md:flex items-center gap-4 shrink-0">
         {isEditing ? (
           <div className="flex flex-col gap-1 items-end bg-navy-light/60 p-2 rounded border border-gold/20">
             <span className="text-[9px] text-gold/70 font-mono">CTA Button link</span>
@@ -115,31 +101,29 @@ export function Header({ data, onChange, isEditing }: HeaderProps) {
               value={data.headerCtaText}
               onChange={(val) => updateField("headerCtaText", val)}
               isEditing={true}
-              className="text-navy bg-gold font-semibold text-xs py-1 px-3 rounded uppercase"
+              className="text-navy bg-gold font-semibold text-xs py-1 px-3 rounded"
             />
           </div>
         ) : (
           <a
             href={data.headerCtaLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border border-gold text-gold font-medium px-5 py-2 text-xs tracking-widest uppercase transition-all duration-300 hover:bg-gold hover:text-navy hover:shadow-[0_0_15px_rgba(201,168,76,0.3)]"
+            target={isExternal ? "_blank" : undefined}
+            rel={isExternal ? "noopener noreferrer" : undefined}
+            className="border border-gold text-gold font-medium px-5 py-2 text-xs tracking-wider transition-colors duration-200 hover:bg-gold hover:text-navy whitespace-nowrap shrink-0"
           >
             {data.headerCtaText}
           </a>
         )}
       </div>
 
-      {/* Mobile Menu Button */}
       <button
         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        className="md:hidden text-white/90 hover:text-gold focus:outline-none"
+        className="md:hidden text-white/90 hover:text-gold focus:outline-none p-2 -mr-2"
         aria-label="Toggle Menu"
       >
         {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
       </button>
 
-      {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="absolute top-full left-0 w-full bg-navy border-b border-gold/25 py-6 px-8 flex flex-col gap-6 md:hidden animate-fadeIn shadow-2xl z-50">
           <ul className="flex flex-col gap-4">
@@ -147,7 +131,7 @@ export function Header({ data, onChange, isEditing }: HeaderProps) {
               <a
                 href="#about"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-white/80 hover:text-gold text-sm font-semibold tracking-wider uppercase block"
+                className="text-white/80 hover:text-gold text-sm font-medium tracking-wider block"
               >
                 About
               </a>
@@ -156,25 +140,34 @@ export function Header({ data, onChange, isEditing }: HeaderProps) {
               <a
                 href="#services"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-white/80 hover:text-gold text-sm font-semibold tracking-wider uppercase block"
+                className="text-white/80 hover:text-gold text-sm font-medium tracking-wider block"
               >
                 Services
               </a>
             </li>
             <li>
               <a
-                href="#masterclass"
+                href="#video-creatives"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-white/80 hover:text-gold text-sm font-semibold tracking-wider uppercase block"
+                className="text-white/80 hover:text-gold text-sm font-medium tracking-wider block"
               >
-                Masterclass
+                Production
+              </a>
+            </li>
+            <li>
+              <a
+                href="#case-studies"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-white/80 hover:text-gold text-sm font-medium tracking-wider block"
+              >
+                Case Studies
               </a>
             </li>
             <li>
               <a
                 href="#speaking"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-white/80 hover:text-gold text-sm font-semibold tracking-wider uppercase block"
+                className="text-white/80 hover:text-gold text-sm font-medium tracking-wider block"
               >
                 Speaking
               </a>
@@ -183,7 +176,7 @@ export function Header({ data, onChange, isEditing }: HeaderProps) {
               <a
                 href="#testimonials"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-white/80 hover:text-gold text-sm font-semibold tracking-wider uppercase block"
+                className="text-white/80 hover:text-gold text-sm font-medium tracking-wider block"
               >
                 Testimonials
               </a>
@@ -192,7 +185,7 @@ export function Header({ data, onChange, isEditing }: HeaderProps) {
               <a
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-white/80 hover:text-gold text-sm font-semibold tracking-wider uppercase block"
+                className="text-white/80 hover:text-gold text-sm font-medium tracking-wider block"
               >
                 Contact
               </a>
@@ -218,10 +211,10 @@ export function Header({ data, onChange, isEditing }: HeaderProps) {
             ) : (
               <a
                 href={data.headerCtaLink}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block text-center border border-gold text-gold font-semibold py-3 px-4 text-xs tracking-widest uppercase hover:bg-gold hover:text-navy transition-all"
+                className="block text-center border border-gold text-gold font-semibold py-3 px-4 text-xs tracking-wider hover:bg-gold hover:text-navy transition-colors"
               >
                 {data.headerCtaText}
               </a>

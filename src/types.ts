@@ -24,11 +24,27 @@ export interface ServiceItem {
   tag: string;
 }
 
-export interface WaveBadgeItem {
+export interface ProductionPillarItem {
   id: string;
-  letter: string;
+  index: string;
   title: string;
   desc: string;
+}
+
+export interface CaseStudyItem {
+  id: string;
+  index: string;
+  title: string;
+  category: string;
+  year: string;
+  summary: string;
+  thumbnailUrl: string;
+  videoUrl: string;
+  brief: string;
+  creativeDirection: string;
+  execution: string[];
+  deliverables: string;
+  outcome: string;
 }
 
 export interface SpeakingItem {
@@ -59,7 +75,7 @@ export interface PortfolioData {
   ownerName: string;
   headerCtaText: string;
   headerCtaLink: string;
-  
+
   // Hero section
   heroEyebrow: string;
   heroFirstName: string;
@@ -84,17 +100,23 @@ export interface PortfolioData {
   servicesSubHeading: string;
   servicesList: ServiceItem[];
 
-  // Masterclass Section
-  masterclassHeading: string;
-  masterclassEmphasis: string;
-  masterclassSubheading: string;
-  masterclassBadges: WaveBadgeItem[];
-  masterclassCtaLabel: string;
-  masterclassCtaTitle: string;
-  masterclassCtaSub: string;
-  masterclassCtaLink: string;
-  masterclassCtaBtnText: string;
-  masterclassCheckoutAlert: string;
+  // AI Video Production Creatives Section
+  productionHeading: string;
+  productionEmphasis: string;
+  productionSubheading: string;
+  productionPillars: ProductionPillarItem[];
+  productionCtaLabel: string;
+  productionCtaTitle: string;
+  productionCtaSub: string;
+  productionCtaLink: string;
+  productionCtaBtnText: string;
+  productionCtaNote: string;
+
+  // Video Case Studies Section
+  caseStudiesHeading: string;
+  caseStudiesEmphasis: string;
+  caseStudiesSubheading: string;
+  caseStudiesList: CaseStudyItem[];
 
   // Speaking Section
   speakingHeading: string;
